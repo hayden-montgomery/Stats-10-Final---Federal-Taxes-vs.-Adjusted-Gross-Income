@@ -1,0 +1,60 @@
+---
+title: "Stats 10 Project"
+output: html_document
+date: "2024-11-12"
+---
+
+```{r, warning=FALSE, message=FALSE}
+#Retrieving data
+spm_2022 = read.csv("spm2022_data.csv")
+SPM_FedTaxBC = spm_2022$SPM_FedTaxBC
+agi = spm_2022$AGI
+```
+
+
+```{r, warning=FALSE, message=FALSE}
+#Find Mean + SD of variables of interest
+mean(spm_2022$SPM_FedTaxBC)
+sd(spm_2022$SPM_FedTaxBC)
+median(spm_2022$SPM_FedTaxBC)
+
+mean(spm_2022$AGI)
+sd(spm_2022$AGI)
+median(spm_2022$AGI)
+```
+
+```{r, warning=FALSE, message=FALSE}
+#Scatter plot of variables (basic)
+plot(spm_2022$AGI, spm_2022$SPM_FedTaxBC, xlab = "AGI", ylab = "SPM_FedTaxBC", main = "FedTaxBC vs. AGI")
+```
+
+```{r, warning=FALSE, message=FALSE}
+#Summary of linear regression (lr)
+
+lr = lm(spm_2022$SPM_FedTaxBC ~ spm_2022$AGI)
+summary(lr)
+```
+
+```{r, warning=FALSE, message=FALSE}
+#Plot w/regression line
+
+plot(spm_2022$SPM_FedTaxBC ~ spm_2022$AGI, xlab = "AGI", ylab = "SPM_FedTaxBC", main = "FedTaxBC vs. AGI")
+abline(lr, col="red", lwd = 1)
+```
+
+```{r, warning=FALSE, message=FALSE}
+#Residual plot
+plot(lr$residuals ~ spm_2022$AGI, main = "Residuals Plot", xlab = "AGI", ylab = "Residuals")
+abline(h = 0, col = "red", lwd = 1.5)
+```
+
+Equation of linear regression (based on output summary of lr)
+Median = 83518.314 + 9.704x
+
+R-Squared (based on output summary of lr)
+0.01774
+
+```{r, warning=FALSE, message=FALSE}
+hist(agi, main = "Histogram of spm_2022$AGI", breaks=40)
+hist(SPM_FedTaxBC, main = "Histogram of spm_2022$SPM_FedTaxBC", breaks=40)
+```
